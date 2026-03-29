@@ -1,0 +1,1666 @@
+:root {
+  --primary: #4A90E2;
+  --primary-light: #7AB3F0;
+  --primary-dark: #3A7BC8;
+  --success: #7ED321;
+  --warning: #F5A623;
+  --error: #D0021B;
+  --bg: #F8F9FA;
+  --bg-card: #FFFFFF;
+  --text: #2D3436;
+  --text-secondary: #636E72;
+  --text-light: #B2BEC3;
+  --border: #DFE6E9;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* 通用组件样式 */
+.page {
+  min-height: 100vh;
+  padding: 16px;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  margin-bottom: 16px;
+}
+
+.page-title {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:active {
+  background: var(--primary-dark);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input:focus {
+  border-color: var(--primary);
+}
+
+.tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  background: var(--primary-light);
+  color: #fff;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  font-size: 12px;
+  background: var(--error);
+  color: #fff;
+}
+
+/* 列表样式 */
+.list {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.list-item {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.list-item:last-child {
+  border-bottom: none;
+}
+
+.list-item:active {
+  background: var(--bg);
+}
+
+/* 空状态 */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 16px;
+  color: var(--text-secondary);
+}
+
+.empty-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+/* 加载状态 */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 底部导航 */
+.tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+  z-index: 100;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.tab-item.active {
+  color: var(--primary);
+}
+
+.tab-icon {
+  font-size: 24px;
+  margin-bottom: 2px;
+}
+
+/* 首页样式 */
+.home-header {
+  padding: 16px 0;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar-placeholder {
+  width: 48px;
+  height: 48px;
+  border-radius: 24px;
+  background: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.greeting-text {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.greeting-sub {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* 快捷入口 */
+.quick-entry {
+  padding: 20px;
+}
+
+.quick-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.quick-item {
+  text-align: center;
+  padding: 16px;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.quick-icon {
+  font-size: 28px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.quick-label {
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.quick-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* 学习概览 */
+.stats-overview {
+  padding: 20px;
+}
+
+.stats-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* 功能列表 */
+.func-list {
+  margin-top: 12px;
+}
+
+.func-item {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+.func-icon {
+  font-size: 20px;
+  margin-right: 12px;
+}
+
+.func-label {
+  flex: 1;
+  font-weight: 500;
+}
+
+.func-arrow {
+  color: var(--text-light);
+  font-size: 20px;
+}
+
+/* 测评页面 */
+.progress-bar {
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.3s;
+}
+
+.progress-text {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.question-card {
+  text-align: center;
+  padding: 32px 20px;
+}
+
+.question-label {
+  color: var(--primary);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.question-text {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.question-tip {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.record-control {
+  text-align: center;
+  padding: 32px 0;
+}
+
+.record-btn {
+  width: 120px;
+  height: 120px;
+  border-radius: 60px;
+  background: var(--primary);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  cursor: pointer;
+}
+
+.record-btn.recording {
+  background: var(--error);
+  animation: pulse 1s infinite;
+}
+
+.record-icon {
+  font-size: 32px;
+}
+
+.record-text {
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.action-btns {
+  padding: 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 测评结果 */
+.result-card {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.result-badge {
+  display: inline-block;
+  width: 80px;
+  height: 80px;
+  line-height: 80px;
+  border-radius: 40px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.result-score {
+  font-size: 48px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.result-desc {
+  color: var(--text-secondary);
+  margin-top: 12px;
+}
+
+.suggestions {
+  padding: 20px;
+}
+
+.suggestions-title {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.suggestion-item {
+  padding: 8px 0;
+  color: var(--text-secondary);
+}
+
+/* 练习场景 */
+.scene-list {
+  padding-top: 8px;
+}
+
+.scene-card {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+}
+
+.scene-icon {
+  font-size: 36px;
+  margin-right: 16px;
+}
+
+.scene-info {
+  flex: 1;
+}
+
+.scene-label {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.scene-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.scene-progress {
+  color: var(--text-secondary);
+}
+
+/* 练习内容 */
+.practice-content {
+  text-align: center;
+  padding: 32px 20px;
+}
+
+.practice-progress {
+  color: var(--primary);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.practice-text {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.practice-translation {
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.record-wrapper {
+  padding: 24px 0;
+}
+
+.record-wrapper .record-btn {
+  width: 100px;
+  height: 100px;
+  border-radius: 50px;
+}
+
+/* 练习结果 */
+.score-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 60px;
+  background: var(--primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+}
+
+.score-value {
+  font-size: 40px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.score-label {
+  font-size: 14px;
+  color: rgba(255,255,255,0.8);
+}
+
+.score-details {
+  display: flex;
+  justify-content: space-around;
+  padding: 16px 0;
+}
+
+.score-item {
+  text-align: center;
+}
+
+.score-num {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--primary);
+  display: block;
+}
+
+.feedback-title {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.feedback-item {
+  padding: 8px 0;
+  color: var(--text-secondary);
+}
+
+/* 进度页面 */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  padding: 20px;
+}
+
+.stat-card {
+  text-align: center;
+  padding: 16px;
+}
+
+.stat-card .stat-icon {
+  font-size: 24px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.stat-card .stat-value {
+  font-size: 24px;
+  font-weight: 600;
+  display: block;
+}
+
+.stat-card .stat-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.action-cards {
+  margin-bottom: 12px;
+}
+
+.action-card {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.action-icon {
+  font-size: 24px;
+  margin-right: 12px;
+}
+
+.action-label {
+  flex: 1;
+  font-weight: 500;
+}
+
+.action-arrow {
+  color: var(--text-light);
+  font-size: 20px;
+}
+
+.today-card {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.today-icon {
+  font-size: 24px;
+  margin-right: 12px;
+}
+
+.today-label {
+  flex: 1;
+  font-weight: 500;
+}
+
+.today-status {
+  color: var(--primary);
+}
+
+/* 日历 */
+.calendar-header {
+  text-align: center;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  text-align: center;
+}
+
+.calendar-day {
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+  border-radius: 18px;
+  background: var(--bg);
+}
+
+.calendar-day.checked {
+  background: var(--success);
+  color: #fff;
+}
+
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 16px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--bg);
+}
+
+.legend-dot.checked {
+  background: var(--success);
+}
+
+/* 数据统计 */
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 课程 */
+.mine-btn,
+.favorites-btn {
+  color: var(--primary);
+  font-size: 14px;
+}
+
+.tabs {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab-item {
+  padding: 12px 0;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.tab-item.active {
+  color: var(--primary);
+  border-bottom: 2px solid var(--primary);
+}
+
+.course-list {
+  padding-top: 8px;
+}
+
+.course-card {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.course-icon {
+  font-size: 40px;
+  margin-right: 16px;
+}
+
+.course-info {
+  flex: 1;
+}
+
+.course-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.course-meta {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.course-price {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+/* 课程详情 */
+.course-header {
+  text-align: center;
+  padding: 32px 20px;
+}
+
+.course-icon-large {
+  font-size: 64px;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.course-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.course-meta {
+  color: var(--text-secondary);
+}
+
+.course-desc {
+  padding: 20px;
+}
+
+.desc-title {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.chapters-title {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.chapter-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.chapter-lessons {
+  color: var(--text-secondary);
+}
+
+.course-action {
+  position: fixed;
+  bottom: 60px;
+  left: 16px;
+  right: 16px;
+  padding: 16px;
+  background: var(--bg-card);
+}
+
+/* 课程学习 */
+.learn-player {
+  background: #1a1a1a;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.player-screen {
+  font-size: 64px;
+  margin-bottom: 24px;
+}
+
+.player-controls {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+
+.player-controls button {
+  font-size: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.play-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 24px;
+  background: var(--primary);
+  color: #fff;
+}
+
+.lesson-info {
+  text-align: center;
+  padding: 24px;
+}
+
+.lesson-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.lesson-duration {
+  color: var(--text-secondary);
+}
+
+.lesson-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.lesson-item.active {
+  color: var(--primary);
+}
+
+/* 我的课程 */
+.my-course-list .course-card {
+  flex-direction: column;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.my-course-list .course-info {
+  width: 100%;
+}
+
+.progress-bar {
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  margin: 8px 0;
+  overflow: hidden;
+}
+
+.my-course-list .progress-fill {
+  height: 100%;
+  background: var(--primary);
+}
+
+.progress-text {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* 内容库 */
+.search-box {
+  margin-bottom: 16px;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.category-item {
+  text-align: center;
+  padding: 16px 8px;
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.category-item:active {
+  background: var(--bg);
+}
+
+.cat-icon {
+  font-size: 24px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.cat-label {
+  font-size: 14px;
+}
+
+.cat-count {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.list-title {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.content-list .content-item {
+  cursor: pointer;
+}
+
+.content-title {
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.content-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* 内容详情 */
+.content-card .content-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.content-row {
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.content-row .text {
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.content-row .translation {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.action-row {
+  display: flex;
+  gap: 12px;
+}
+
+.collect-btn,
+.record-btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  text-align: center;
+  cursor: pointer;
+}
+
+.collect-btn {
+  background: var(--bg);
+}
+
+.collect-btn.collected {
+  color: var(--warning);
+}
+
+.record-btn {
+  background: var(--primary);
+  color: #fff;
+}
+
+.record-btn.recording {
+  background: var(--error);
+}
+
+/* 收藏列表 */
+.favorite-item {
+  cursor: pointer;
+}
+
+.favorite-item .title {
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.favorite-item .category {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* 社区 */
+.header-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.header-actions span {
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.post-list {
+  padding-top: 8px;
+}
+
+.post-card {
+  padding: 20px;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.post-avatar {
+  font-size: 32px;
+  margin-right: 12px;
+}
+
+.post-user {
+  font-weight: 500;
+}
+
+.post-content {
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.post-actions {
+  display: flex;
+  gap: 24px;
+  color: var(--text-secondary);
+}
+
+.like-btn {
+  cursor: pointer;
+}
+
+.like-btn.liked {
+  color: var(--error);
+}
+
+/* 发布 */
+.post-input {
+  min-height: 150px;
+  resize: none;
+  margin-bottom: 16px;
+}
+
+/* 话题 */
+.topic-header {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.topic-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.topic-desc {
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.topic-stats {
+  color: var(--text-secondary);
+}
+
+/* 排行榜 */
+.rank-tabs {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.rank-tab {
+  padding: 12px 0;
+  color: var(--text-secondary);
+}
+
+.rank-tab.active {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.rank-item {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+}
+
+.rank-num {
+  width: 24px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.rank-avatar {
+  font-size: 28px;
+  margin: 0 12px;
+}
+
+.rank-user {
+  flex: 1;
+  font-weight: 500;
+}
+
+.rank-streak {
+  color: var(--text-secondary);
+}
+
+/* 个人中心 */
+.user-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px;
+}
+
+.user-avatar {
+  font-size: 64px;
+  margin-bottom: 16px;
+}
+
+.user-name {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.user-level {
+  color: var(--primary);
+}
+
+.menu-list {
+  padding-top: 8px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+.menu-item:active {
+  background: var(--bg);
+}
+
+.menu-icon {
+  font-size: 20px;
+  margin-right: 12px;
+}
+
+.menu-label {
+  flex: 1;
+  font-weight: 500;
+}
+
+.menu-arrow {
+  color: var(--text-light);
+  font-size: 20px;
+}
+
+.logout-btn {
+  padding: 24px 0;
+}
+
+/* 设置 */
+.setting-item {
+  padding: 20px;
+}
+
+.setting-label {
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.goal-options {
+  display: flex;
+  gap: 12px;
+}
+
+.goal-option {
+  flex: 1;
+  padding: 12px;
+  text-align: center;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.goal-option.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.time-input {
+  width: 150px;
+}
+
+/* VIP */
+.vip-card {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.vip-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.vip-price {
+  font-size: 32px;
+  color: var(--primary);
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.vip-feature {
+  padding: 8px 0;
+  color: var(--text-secondary);
+}
+
+/* 关于我们 */
+.app-info {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.app-logo {
+  font-size: 64px;
+  margin-bottom: 16px;
+}
+
+.app-name {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.app-version {
+  color: var(--text-secondary);
+}
+
+.links-list {
+  padding-top: 8px;
+}
+
+.link-item {
+  cursor: pointer;
+}
+
+/* 成就系统 */
+.achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.achievement-card {
+  text-align: center;
+  padding: 20px;
+  cursor: pointer;
+}
+
+.achievement-card.unlocked {
+  background: var(--primary);
+}
+
+.achievement-card.unlocked .achievement-icon,
+.achievement-card.unlocked .achievement-title,
+.achievement-card.unlocked .achievement-desc {
+  color: #fff;
+}
+
+.achievement-icon {
+  font-size: 32px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.achievement-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.achievement-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.achievement-progress {
+  margin-top: 8px;
+}
+
+.progress-bar {
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+}
+
+.achievement-progress .progress-fill {
+  height: 100%;
+  background: var(--primary);
+}
+
+.achievement-card.unlocked .progress-bar {
+  background: rgba(255,255,255,0.3);
+}
+
+.progress-text {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* 成就详情 */
+.achievement-card {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.achievement-icon-large {
+  font-size: 80px;
+  display: block;
+  margin-bottom: 24px;
+}
+
+.unlock-date {
+  margin-top: 16px;
+  color: var(--text-secondary);
+}
+
+/* 游戏中心 */
+.game-list {
+  padding-top: 8px;
+}
+
+.game-card {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.game-icon {
+  width: 60px;
+  height: 60px;
+  line-height: 60px;
+  text-align: center;
+  background: var(--primary);
+  color: #fff;
+  border-radius: var(--radius);
+  font-size: 24px;
+  margin-right: 16px;
+}
+
+.game-info {
+  flex: 1;
+}
+
+.game-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.game-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.game-arrow {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.coming-soon {
+  text-align: center;
+  padding: 32px;
+  color: var(--text-secondary);
+}
+
+/* 成语消消乐 */
+.game-stats {
+  display: flex;
+  gap: 16px;
+}
+
+.game-stats span {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.game-timer {
+  margin-bottom: 16px;
+}
+
+.timer-bar {
+  height: 8px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.timer-fill {
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.3s;
+}
+
+.timer-text {
+  text-align: center;
+  margin-top: 4px;
+  color: var(--text-secondary);
+}
+
+.selected-words {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.selected-words .word-block {
+  width: 48px;
+  height: 48px;
+  line-height: 48px;
+  text-align: center;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.selected-words .word-block.selected {
+  background: var(--primary);
+  color: #fff;
+}
+
+.selected-words .word-block.empty {
+  color: var(--text-light);
+}
+
+.idiom-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.grid-cell {
+  height: 60px;
+  line-height: 60px;
+  text-align: center;
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  font-size: 24px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+.grid-cell:active {
+  background: var(--primary-light);
+}
+
+.grid-cell.selected {
+  background: var(--primary);
+  color: #fff;
+}
+
+.idiom-grid.success .grid-cell {
+  background: var(--success);
+  color: #fff;
+}
+
+.idiom-grid.error .grid-cell {
+  animation: shake 0.3s;
+  background: var(--error);
+  color: #fff;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.found-idioms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.found-idiom {
+  padding: 4px 12px;
+  background: var(--success);
+  color: #fff;
+  border-radius: 16px;
+  font-size: 14px;
+}
+
+/* 弹窗 */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: var(--bg-card);
+  padding: 32px;
+  border-radius: var(--radius);
+  text-align: center;
+  margin: 16px;
+}
+
+.success-icon {
+  font-size: 48px;
+  color: var(--success);
+  margin-bottom: 16px;
+}
+
+.success-idiom {
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.success-score {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--success);
+  margin-bottom: 24px;
+}
+
+.error-icon {
+  font-size: 48px;
+  color: var(--error);
+  margin-bottom: 16px;
+}
+
+.error-text {
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.gameover-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.final-score {
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.idioms-found {
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
